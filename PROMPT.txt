@@ -1,0 +1,7 @@
+网页版加密工具。
+
+场景：纯前端实现，面向开发者和隐私敏感用户，提供文件/文本加密、AES/RSA 加解密、签名验证全套密码学能力。所有运算在浏览器本地完成——密钥、明文、密文永远不上传任何服务器，关闭网页就清空内存。
+
+需求：文本加解密支持 AES-128/192/256 三种密钥长度，每种配 ECB/CBC/CFB/OFB/CTR/GCM 模式；流式加密用 ChaCha20；兼容老系统用 RC4；密钥派生支持 PBKDF2（HMAC-SHA256，迭代次数可调）、scrypt（内存硬）、Argon2id（密码哈希竞赛冠军）三种 KDF；UI 上文本框支持拖拽 txt 文件直接加解密，也支持拖入整个目录递归加密；大文件混合加密解决 RSA 不能直接加密大块数据的痛点——生成随机 AES-256 密钥用 AES-GCM 流式加密大文件，再用 RSA 公钥包这个 AES 密钥；RSA 密钥对生成支持 1024/2048/4096 三种长度，私钥支持 PKCS#8 加密 PEM 导出；RSA 加解密配 OAEP 填充，签名支持 RSA-PSS、PKCS#1 v1.5、Ed25519、ECDSA（P-256/P-384 曲线）；哈希覆盖 MD5（仅作校验）、SHA-1/2/3 全家族、BLAKE2b/BLAKE2s、RIPEMD-160、HMAC（任意哈希作 PRF）；HEX 和 Base64 两种编码切换显示；密码生成器按用户指定长度/字符集生成随机串，用 zxcvbn 估算强度（0-4 等级可视化），支持批量生成 100 个；自签名 X.509 证书生成（用户填 Subject CN/O/U/C 后输出 PEM 证书和私钥），证书解析能展示 Issuer/Subject/Validity/Public Key/Extensions；生成的密钥默认存 IndexedDB（用 PBKDF2 派生加密密钥再存明文私钥），支持命名空间管理；30 分钟无操作自动锁界面（清内存密钥缓存）；所有加解密/签名/验签/密钥生成操作写审计日志（时间、操作、输入摘要、结果状态），审计日志支持导出；PWA 配置 service worker 离线可用，安装到桌面后断网也能跑。
+
+技术栈：React + Vite + TypeScript；Web Crypto API + WebAssembly 加速（libsodium.js 或 wasm-crypto）；IndexedDB 存密钥；深色主题默认开启。
